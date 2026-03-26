@@ -1,0 +1,1305 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Osten House – Lounge Bar Nürtingen</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Outfit:wght@200;300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --void:    #060610;
+    --deep:    #0b0b1a;
+    --panel:   #10101f;
+    --glass:   rgba(255,255,255,0.04);
+    --glass2:  rgba(255,255,255,0.07);
+    --border:  rgba(255,255,255,0.08);
+    --border2: rgba(255,255,255,0.12);
+
+    --neon-pink:   #ff2d78;
+    --neon-violet: #9b59f5;
+    --neon-blue:   #3b82f6;
+    --neon-teal:   #06b6d4;
+    --neon-soft:   rgba(155,89,245,0.18);
+
+    --text-bright: #f0ecff;
+    --text-mid:    #a89ec0;
+    --text-dim:    #5a5475;
+
+    --glow-pink:   0 0 30px rgba(255,45,120,0.35), 0 0 80px rgba(255,45,120,0.12);
+    --glow-violet: 0 0 30px rgba(155,89,245,0.4),  0 0 80px rgba(155,89,245,0.15);
+    --glow-blue:   0 0 30px rgba(59,130,246,0.35),  0 0 80px rgba(59,130,246,0.12);
+  }
+
+  *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--void);
+    color: var(--text-mid);
+    font-family: 'Outfit', sans-serif;
+    font-weight: 300;
+    overflow-x: hidden;
+    cursor: none;
+  }
+
+  /* ── CUSTOM CURSOR ── */
+  .cursor {
+    width: 8px; height: 8px;
+    background: var(--neon-pink);
+    border-radius: 50%;
+    position: fixed;
+    pointer-events: none;
+    z-index: 99999;
+    transition: transform 0.1s;
+    mix-blend-mode: screen;
+  }
+  .cursor-ring {
+    width: 32px; height: 32px;
+    border: 1px solid rgba(155,89,245,0.5);
+    border-radius: 50%;
+    position: fixed;
+    pointer-events: none;
+    z-index: 99998;
+    transition: all 0.12s ease;
+    mix-blend-mode: screen;
+  }
+  .cursor-ring.expand { transform: scale(2.2); border-color: rgba(255,45,120,0.4); }
+
+  /* ── SCROLLBAR ── */
+  ::-webkit-scrollbar { width: 3px; }
+  ::-webkit-scrollbar-track { background: var(--void); }
+  ::-webkit-scrollbar-thumb { background: linear-gradient(var(--neon-violet), var(--neon-pink)); border-radius: 2px; }
+
+  /* ── NOISE OVERLAY ── */
+  body::before {
+    content:'';
+    position:fixed; inset:0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 9997;
+    opacity: 0.3;
+  }
+
+  /* ── NAVBAR ── */
+  nav {
+    position: fixed; top:0; left:0; right:0; z-index:1000;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 5vw;
+    height: 72px;
+    transition: all 0.4s;
+  }
+  nav.scrolled {
+    background: rgba(6,6,16,0.85);
+    backdrop-filter: blur(20px) saturate(1.5);
+    border-bottom: 1px solid var(--border);
+    height: 60px;
+  }
+
+  .nav-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.45rem;
+    font-weight: 300;
+    letter-spacing: 0.18em;
+    color: var(--text-bright);
+    text-decoration: none;
+    text-transform: uppercase;
+  }
+  .nav-logo em { color: var(--neon-violet); font-style: normal; }
+
+  .nav-links { display:flex; gap:2.5rem; list-style:none; }
+  .nav-links a {
+    font-size: 0.72rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--text-dim);
+    text-decoration: none;
+    transition: color 0.25s;
+    position: relative;
+  }
+  .nav-links a::after {
+    content:''; position:absolute; bottom:-5px; left:0; right:0;
+    height:1px; background: var(--neon-pink);
+    transform: scaleX(0); transition: transform 0.25s;
+    box-shadow: var(--glow-pink);
+  }
+  .nav-links a:hover { color: var(--text-bright); }
+  .nav-links a:hover::after { transform: scaleX(1); }
+
+  .nav-cta {
+    font-size: 0.72rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--text-bright);
+    text-decoration: none;
+    padding: 10px 24px;
+    border: 1px solid rgba(155,89,245,0.4);
+    background: rgba(155,89,245,0.07);
+    border-radius: 2px;
+    transition: all 0.25s;
+    backdrop-filter: blur(8px);
+  }
+  .nav-cta:hover {
+    border-color: var(--neon-violet);
+    background: rgba(155,89,245,0.15);
+    box-shadow: var(--glow-violet);
+    color: var(--neon-violet);
+  }
+
+  .burger { display:none; flex-direction:column; gap:5px; cursor:pointer; padding:4px; }
+  .burger span { display:block; width:22px; height:1.5px; background:var(--text-mid); transition:all 0.3s; }
+
+  /* ── HERO ── */
+  #hero {
+    position: relative; min-height: 100vh;
+    display: flex; align-items: center; justify-content: center;
+    overflow: hidden;
+  }
+
+  .hero-bg {
+    position: absolute; inset:0;
+    background-image: url('https://images.unsplash.com/photo-1572116469696-31de0f17cc34?w=1800&auto=format&fit=crop&q=80');
+    background-size: cover; background-position: center;
+    filter: brightness(0.25) saturate(1.3);
+    transform: scale(1.06);
+    animation: heroFloat 20s ease-in-out infinite alternate;
+  }
+  @keyframes heroFloat {
+    from { transform: scale(1.06) translateY(0); }
+    to   { transform: scale(1.11) translateY(-1%); }
+  }
+
+  /* Neon grid lines overlay */
+  .hero-grid {
+    position: absolute; inset:0; pointer-events:none;
+    background-image:
+      linear-gradient(rgba(155,89,245,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(155,89,245,0.04) 1px, transparent 1px);
+    background-size: 80px 80px;
+    mask-image: radial-gradient(ellipse 80% 80% at 50% 50%, black 30%, transparent 100%);
+  }
+
+  /* Colored fog layers */
+  .fog-layer {
+    position: absolute; pointer-events: none;
+    border-radius: 50%; filter: blur(90px);
+    animation: fogDrift ease-in-out infinite alternate;
+  }
+  .fog-1 {
+    width: 700px; height: 500px; bottom: -10%; left: -5%;
+    background: rgba(255,45,120,0.08);
+    animation-duration: 12s;
+  }
+  .fog-2 {
+    width: 600px; height: 500px; top: -10%; right: -5%;
+    background: rgba(155,89,245,0.1);
+    animation-duration: 9s; animation-delay: 2s;
+  }
+  .fog-3 {
+    width: 400px; height: 400px; top: 40%; left: 35%;
+    background: rgba(59,130,246,0.06);
+    animation-duration: 14s; animation-delay: 1s;
+  }
+  @keyframes fogDrift {
+    from { transform: scale(1) translate(0,0); opacity:0.6; }
+    to   { transform: scale(1.15) translate(20px, -20px); opacity:1; }
+  }
+
+  .hero-content {
+    position: relative; z-index:2;
+    text-align: center;
+    padding: 0 5vw;
+    max-width: 880px;
+  }
+
+  .hero-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 0.68rem;
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    color: var(--neon-pink);
+    margin-bottom: 2rem;
+    animation: fadeUp 1s ease both;
+  }
+  .hero-eyebrow::before,
+  .hero-eyebrow::after {
+    content:''; display:block;
+    width: 40px; height: 1px;
+    background: linear-gradient(90deg, transparent, var(--neon-pink));
+  }
+  .hero-eyebrow::after { transform: scaleX(-1); }
+
+  .hero-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(5rem, 16vw, 11rem);
+    font-weight: 300;
+    line-height: 0.88;
+    letter-spacing: 0.05em;
+    color: var(--text-bright);
+    text-transform: uppercase;
+    margin-bottom: 1.5rem;
+    animation: fadeUp 1s ease 0.15s both;
+  }
+  .hero-title .glow-word {
+    display: block;
+    background: linear-gradient(135deg, var(--neon-violet) 0%, var(--neon-pink) 60%, var(--neon-blue) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    text-shadow: none;
+    filter: drop-shadow(0 0 40px rgba(155,89,245,0.5));
+  }
+
+  .hero-sub {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(1.1rem, 2.5vw, 1.5rem);
+    font-weight: 300;
+    font-style: italic;
+    letter-spacing: 0.25em;
+    color: rgba(168,158,192,0.75);
+    margin-bottom: 3.5rem;
+    animation: fadeUp 1s ease 0.3s both;
+  }
+  .hero-sub span {
+    color: rgba(155,89,245,0.7);
+    font-style: normal;
+    padding: 0 0.5em;
+  }
+
+  .hero-btns {
+    display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;
+    animation: fadeUp 1s ease 0.45s both;
+  }
+
+  .btn-neon {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-size: 0.78rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--text-bright);
+    text-decoration: none;
+    padding: 16px 38px;
+    background: linear-gradient(135deg, rgba(155,89,245,0.15), rgba(255,45,120,0.1));
+    border: 1px solid rgba(155,89,245,0.5);
+    border-radius: 2px;
+    backdrop-filter: blur(12px);
+    transition: all 0.3s;
+    position: relative;
+    overflow: hidden;
+    cursor: none;
+  }
+  .btn-neon::before {
+    content:''; position:absolute; inset:0;
+    background: linear-gradient(135deg, rgba(155,89,245,0.3), rgba(255,45,120,0.2));
+    opacity: 0; transition: opacity 0.3s;
+  }
+  .btn-neon:hover::before { opacity: 1; }
+  .btn-neon:hover {
+    border-color: var(--neon-violet);
+    box-shadow: var(--glow-violet), inset 0 0 20px rgba(155,89,245,0.1);
+    transform: translateY(-2px);
+    color: #fff;
+  }
+
+  .btn-ghost {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-size: 0.78rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--text-dim);
+    text-decoration: none;
+    padding: 16px 38px;
+    border: 1px solid var(--border2);
+    border-radius: 2px;
+    transition: all 0.3s;
+    cursor: none;
+  }
+  .btn-ghost:hover {
+    color: var(--text-bright);
+    border-color: rgba(255,255,255,0.25);
+    background: rgba(255,255,255,0.03);
+  }
+
+  .hero-scroll-hint {
+    position: absolute; bottom: 2.5rem; left: 50%; transform: translateX(-50%);
+    display: flex; flex-direction: column; align-items: center; gap: 8px;
+    z-index: 2;
+    animation: fadeUp 1s ease 0.9s both;
+  }
+  .scroll-label {
+    font-size: 0.6rem; letter-spacing: 0.3em;
+    text-transform: uppercase; color: var(--text-dim);
+  }
+  .scroll-mouse {
+    width: 20px; height: 32px;
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 10px;
+    position: relative; overflow: hidden;
+  }
+  .scroll-mouse::after {
+    content:''; position:absolute;
+    top: 5px; left: 50%; transform: translateX(-50%);
+    width: 2px; height: 6px;
+    background: var(--neon-violet);
+    border-radius: 1px;
+    animation: scrollBob 1.8s ease-in-out infinite;
+  }
+  @keyframes scrollBob {
+    0%,100% { top: 5px; opacity:1; }
+    80% { top: 18px; opacity:0; }
+  }
+
+  /* ── SECTIONS ── */
+  section { padding: 110px 5vw; }
+
+  .sec-tag {
+    font-size: 0.68rem; letter-spacing: 0.35em;
+    text-transform: uppercase; color: var(--neon-pink);
+    margin-bottom: 1rem;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .sec-tag::before {
+    content:''; display:block; width:28px; height:1px;
+    background: var(--neon-pink);
+    box-shadow: 0 0 8px var(--neon-pink);
+  }
+
+  .sec-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2.8rem, 6vw, 5rem);
+    font-weight: 300;
+    line-height: 1.05;
+    color: var(--text-bright);
+    margin-bottom: 0.5rem;
+    letter-spacing: 0.02em;
+  }
+  .sec-title em {
+    font-style: italic;
+    background: linear-gradient(135deg, var(--neon-violet), var(--neon-pink));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+  }
+
+  .sec-rule {
+    width: 40px; height: 1px;
+    background: linear-gradient(90deg, var(--neon-violet), var(--neon-pink));
+    box-shadow: 0 0 10px rgba(155,89,245,0.6);
+    margin: 1.8rem 0;
+  }
+
+  .reveal {
+    opacity: 0; transform: translateY(32px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  /* ── ABOUT ── */
+  #about { background: var(--deep); position: relative; overflow: hidden; }
+  #about::after {
+    content: 'OSTEN';
+    position: absolute; right: -2%; bottom: -5%;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 14rem; font-weight: 600;
+    color: rgba(155,89,245,0.025);
+    pointer-events: none; user-select: none;
+    white-space: nowrap; line-height:1;
+  }
+
+  .about-grid {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 6rem; align-items: center;
+    max-width: 1200px; margin: 0 auto;
+  }
+
+  .about-img-wrap { position: relative; }
+  .about-img-main {
+    width: 100%; aspect-ratio: 3/4;
+    object-fit: cover; display: block;
+    filter: brightness(0.75) saturate(1.2) contrast(1.05);
+    border-radius: 2px;
+    transition: filter 0.4s;
+  }
+  .about-img-wrap:hover .about-img-main { filter: brightness(0.9) saturate(1.3) contrast(1.1); }
+
+  .about-img-accent {
+    position: absolute; bottom: -20px; right: -20px;
+    width: 55%; aspect-ratio: 1;
+    object-fit: cover;
+    border: 3px solid var(--void);
+    border-radius: 2px;
+    filter: brightness(0.7) saturate(1.3);
+  }
+
+  .about-glow {
+    position: absolute; top: 30%; left: -15%;
+    width: 300px; height: 300px;
+    background: radial-gradient(circle, rgba(155,89,245,0.12) 0%, transparent 70%);
+    pointer-events: none; filter: blur(30px);
+  }
+
+  .about-body p {
+    font-size: 1rem; line-height: 1.9;
+    color: var(--text-mid);
+    margin-bottom: 1.3rem;
+  }
+  .about-body p strong { color: var(--text-bright); font-weight: 500; }
+
+  .feature-list { margin-top: 2.5rem; display:flex; flex-direction:column; gap:1rem; }
+  .feature-item {
+    display: flex; align-items: center; gap: 1rem;
+    padding: 1rem 1.2rem;
+    background: var(--glass);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    backdrop-filter: blur(8px);
+    transition: all 0.3s;
+  }
+  .feature-item:hover {
+    background: var(--glass2);
+    border-color: rgba(155,89,245,0.25);
+    box-shadow: 0 0 20px rgba(155,89,245,0.06);
+  }
+  .feature-icon {
+    font-size: 1.1rem; width: 36px; height: 36px;
+    display: flex; align-items: center; justify-content: center;
+    background: rgba(155,89,245,0.1);
+    border: 1px solid rgba(155,89,245,0.2);
+    border-radius: 50%; flex-shrink: 0;
+  }
+  .feature-text { font-size: 0.9rem; color: var(--text-mid); letter-spacing: 0.02em; }
+
+  /* ── DRINKS ── */
+  #drinks { background: var(--void); }
+
+  .drinks-header {
+    max-width: 1200px; margin: 0 auto 4rem;
+    display: flex; justify-content: space-between; align-items: flex-end;
+    flex-wrap: wrap; gap: 1.5rem;
+  }
+  .drinks-note {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic; font-size: 1rem;
+    color: var(--text-dim);
+  }
+
+  .drinks-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 1.5rem;
+    max-width: 1200px; margin: 0 auto;
+  }
+
+  .drink-card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    overflow: hidden;
+    position: relative;
+    cursor: none;
+    transition: transform 0.35s cubic-bezier(.22,.68,0,1.2), box-shadow 0.35s;
+  }
+  .drink-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 20px 60px rgba(0,0,0,0.6), 0 0 40px rgba(155,89,245,0.1);
+    border-color: rgba(155,89,245,0.3);
+  }
+
+  .drink-img-wrap { position: relative; overflow: hidden; aspect-ratio: 4/3; }
+  .drink-img-wrap img {
+    width: 100%; height: 100%; object-fit: cover; display: block;
+    filter: brightness(0.7) saturate(1.3);
+    transition: transform 0.55s ease, filter 0.4s;
+  }
+  .drink-card:hover .drink-img-wrap img {
+    transform: scale(1.08);
+    filter: brightness(0.85) saturate(1.5);
+  }
+
+  .drink-shimmer {
+    position: absolute; inset:0;
+    background: linear-gradient(135deg, transparent 40%, rgba(155,89,245,0.12) 70%, transparent 100%);
+    opacity: 0; transition: opacity 0.4s;
+  }
+  .drink-card:hover .drink-shimmer { opacity: 1; }
+
+  .drink-type-tag {
+    position: absolute; top: 1rem; left: 1rem;
+    font-size: 0.65rem; letter-spacing: 0.18em;
+    text-transform: uppercase;
+    padding: 5px 12px;
+    background: rgba(6,6,16,0.75);
+    border: 1px solid rgba(155,89,245,0.35);
+    color: var(--neon-violet);
+    border-radius: 2px;
+    backdrop-filter: blur(8px);
+  }
+
+  .drink-body { padding: 1.6rem 1.5rem 1.8rem; }
+
+  .drink-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.9rem; font-weight: 400;
+    color: var(--text-bright);
+    margin-bottom: 0.5rem; letter-spacing: 0.03em;
+    line-height: 1.1;
+  }
+
+  .drink-desc {
+    font-size: 0.85rem; line-height: 1.65;
+    color: var(--text-dim);
+    margin-bottom: 1.5rem;
+  }
+
+  .drink-footer {
+    display: flex; align-items: center; justify-content: space-between;
+    padding-top: 1.2rem;
+    border-top: 1px solid var(--border);
+  }
+
+  .drink-price {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.4rem; font-weight: 300;
+    color: var(--neon-pink);
+    text-shadow: 0 0 20px rgba(255,45,120,0.4);
+  }
+
+  .drink-dot-row { display:flex; gap:5px; align-items:center; }
+  .drink-dot {
+    width: 5px; height: 5px; border-radius: 50%;
+    background: var(--neon-violet); opacity: 0.4;
+    transition: opacity 0.2s;
+  }
+  .drink-card:hover .drink-dot { opacity: 1; }
+
+  /* ── REVIEWS ── */
+  #reviews {
+    background: var(--deep);
+    position: relative; overflow: hidden;
+  }
+  #reviews::before {
+    content:'';
+    position:absolute; top:-30%; left: 50%; transform: translateX(-50%);
+    width: 800px; height: 600px;
+    background: radial-gradient(ellipse, rgba(155,89,245,0.06) 0%, transparent 65%);
+    pointer-events:none;
+  }
+
+  .reviews-header { max-width:1200px; margin: 0 auto 1.5rem; }
+
+  .rating-display {
+    display: flex; align-items: center; gap: 2rem;
+    max-width: 1200px; margin: 0 auto 4rem;
+    padding: 2rem 2.5rem;
+    background: var(--glass);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    backdrop-filter: blur(12px);
+    flex-wrap: wrap; gap: 1.5rem;
+  }
+
+  .rating-number {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 5.5rem; font-weight: 300; line-height:1;
+    color: var(--text-bright);
+  }
+
+  .rating-info {}
+  .stars-row {
+    display: flex; gap: 4px; margin-bottom: 0.4rem;
+  }
+  .star {
+    font-size: 1rem; color: var(--neon-pink);
+    filter: drop-shadow(0 0 6px rgba(255,45,120,0.6));
+  }
+  .rating-count {
+    font-size: 0.75rem; letter-spacing: 0.12em;
+    color: var(--text-dim); text-transform: uppercase;
+  }
+
+  .rating-bar-block { flex:1; min-width: 160px; }
+  .bar-row {
+    display:flex; align-items:center; gap: 10px;
+    margin-bottom: 6px;
+  }
+  .bar-label { font-size:0.7rem; color:var(--text-dim); width:12px; }
+  .bar-track {
+    flex:1; height:3px; background: var(--border);
+    border-radius:2px; overflow:hidden;
+  }
+  .bar-fill {
+    height:100%; border-radius:2px;
+    background: linear-gradient(90deg, var(--neon-violet), var(--neon-pink));
+    box-shadow: 0 0 8px rgba(155,89,245,0.6);
+  }
+  .bar-val { font-size:0.68rem; color:var(--text-dim); width:24px; text-align:right; }
+
+  .reviews-grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 1px; max-width:1200px; margin:0 auto;
+    background: var(--border);
+    border: 1px solid var(--border);
+    border-radius: 4px; overflow: hidden;
+  }
+
+  .review-card {
+    background: var(--panel);
+    padding: 2.2rem 2rem;
+    position: relative;
+    transition: background 0.3s;
+  }
+  .review-card:hover { background: var(--glass2); }
+
+  .review-quote-mark {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 3.5rem; line-height: 0.8;
+    color: rgba(155,89,245,0.25);
+    margin-bottom: 1rem;
+    display:block;
+  }
+  .review-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.05rem; font-style: italic;
+    line-height: 1.75; color: var(--text-mid);
+    margin-bottom: 1.8rem;
+  }
+  .reviewer {
+    display:flex; align-items:center; gap: 0.8rem;
+  }
+  .reviewer-avatar {
+    width: 36px; height: 36px; border-radius:50%;
+    background: linear-gradient(135deg, var(--neon-violet), var(--neon-pink));
+    display:flex; align-items:center; justify-content:center;
+    font-weight: 600; font-size: 0.85rem; color:#fff;
+    flex-shrink:0;
+  }
+  .reviewer-name {
+    font-size: 0.82rem; letter-spacing: 0.08em;
+    color: var(--text-bright); text-transform:uppercase;
+    margin-bottom: 2px;
+  }
+  .reviewer-platform { font-size: 0.7rem; color: var(--text-dim); }
+
+  /* ── GALLERY ── */
+  #gallery { background: var(--void); padding-bottom: 80px; }
+  .gallery-header { max-width:1200px; margin: 0 auto 3rem; }
+
+  .gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    grid-auto-rows: 200px;
+    gap: 4px;
+    max-width: 1200px; margin: 0 auto;
+  }
+
+  .gallery-cell {
+    overflow:hidden; position:relative; cursor:none;
+    background: var(--panel);
+  }
+  .gallery-cell img {
+    width:100%; height:100%; object-fit:cover; display:block;
+    filter: brightness(0.65) saturate(1.2);
+    transition: transform 0.6s ease, filter 0.4s;
+  }
+  .gallery-cell:hover img { transform: scale(1.07); filter: brightness(0.9) saturate(1.5); }
+
+  .gallery-cell:nth-child(1) { grid-column: span 8; grid-row: span 2; }
+  .gallery-cell:nth-child(2) { grid-column: span 4; }
+  .gallery-cell:nth-child(3) { grid-column: span 4; }
+  .gallery-cell:nth-child(4) { grid-column: span 6; }
+  .gallery-cell:nth-child(5) { grid-column: span 6; }
+
+  .gallery-cell-overlay {
+    position:absolute; inset:0;
+    background: linear-gradient(135deg, rgba(155,89,245,0) 50%, rgba(255,45,120,0.08));
+    opacity:0; transition: opacity 0.4s;
+  }
+  .gallery-cell:hover .gallery-cell-overlay { opacity:1; }
+
+  .gallery-neon-border {
+    position:absolute; inset:0;
+    border: 1px solid rgba(155,89,245,0);
+    transition: border-color 0.4s, box-shadow 0.4s;
+    pointer-events:none;
+  }
+  .gallery-cell:hover .gallery-neon-border {
+    border-color: rgba(155,89,245,0.3);
+    box-shadow: inset 0 0 30px rgba(155,89,245,0.06);
+  }
+
+  /* ── INFO ── */
+  #info { background: var(--deep); }
+  .info-grid {
+    display:grid; grid-template-columns: 1fr 1fr;
+    gap: 4.5rem; max-width:1200px; margin:0 auto; align-items:start;
+  }
+
+  .info-items { display:flex; flex-direction:column; gap: 0; }
+  .info-row {
+    display:flex; gap: 1.2rem;
+    padding: 1.8rem 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .info-row:last-child { border-bottom:none; }
+
+  .info-icon-box {
+    width:44px; height:44px; flex-shrink:0;
+    display:flex; align-items:center; justify-content:center;
+    background: var(--glass);
+    border: 1px solid var(--border);
+    border-radius: 4px; font-size:1.1rem;
+    transition: all 0.3s;
+  }
+  .info-row:hover .info-icon-box {
+    border-color: rgba(155,89,245,0.3);
+    background: rgba(155,89,245,0.07);
+    box-shadow: 0 0 16px rgba(155,89,245,0.12);
+  }
+
+  .info-lbl {
+    font-size:0.68rem; letter-spacing:0.2em;
+    text-transform:uppercase; color:var(--neon-violet);
+    margin-bottom: 0.4rem; opacity:0.8;
+  }
+  .info-val {
+    font-size: 0.95rem; color: var(--text-mid); line-height:1.6;
+  }
+  .info-val a { color:var(--text-mid); text-decoration:none; transition: color 0.2s; }
+  .info-val a:hover { color: var(--neon-pink); }
+
+  .open-badge {
+    display: inline-flex; align-items:center; gap:6px;
+    font-size: 0.7rem; letter-spacing: 0.12em;
+    text-transform:uppercase;
+    padding: 4px 12px;
+    border-radius: 20px;
+    background: rgba(6,182,212,0.1);
+    border: 1px solid rgba(6,182,212,0.3);
+    color: var(--neon-teal);
+    margin-top: 4px;
+  }
+  .open-badge::before {
+    content:''; width:5px; height:5px;
+    border-radius:50%; background:var(--neon-teal);
+    box-shadow: 0 0 6px var(--neon-teal);
+    animation: pulse 2s ease infinite;
+  }
+  @keyframes pulse {
+    0%,100% { opacity:1; }
+    50% { opacity:0.3; }
+  }
+
+  .chip-row { display:flex; gap:0.75rem; flex-wrap:wrap; margin-top: 0.4rem; }
+  .chip {
+    font-size:0.72rem; letter-spacing:0.1em; text-transform:uppercase;
+    padding: 6px 14px;
+    background: var(--glass); border: 1px solid var(--border);
+    border-radius: 3px; color: var(--text-dim);
+    display:flex; align-items:center; gap:6px;
+  }
+  .chip.yes { color: rgba(134,239,172,0.8); border-color: rgba(134,239,172,0.2); background: rgba(134,239,172,0.04); }
+  .chip.no  { color: rgba(252,165,165,0.6); border-color: rgba(252,165,165,0.15); background: rgba(252,165,165,0.03); }
+
+  .map-container {
+    border-radius: 4px; overflow:hidden;
+    border: 1px solid var(--border);
+    height: 380px;
+    filter: saturate(0.3) brightness(0.6) contrast(1.2);
+    transition: filter 0.4s;
+  }
+  .map-container:hover { filter: saturate(0.7) brightness(0.8) contrast(1.1); }
+  .map-container iframe { width:100%; height:100%; border:none; display:block; }
+
+  /* ── CTA ── */
+  #cta {
+    background: var(--void);
+    padding: 130px 5vw;
+    text-align: center; position:relative; overflow:hidden;
+  }
+  #cta::before {
+    content:'';
+    position:absolute; inset:0;
+    background:
+      radial-gradient(ellipse 60% 50% at 30% 100%, rgba(255,45,120,0.06) 0%, transparent 60%),
+      radial-gradient(ellipse 60% 50% at 70% 0%, rgba(155,89,245,0.07) 0%, transparent 60%);
+    pointer-events:none;
+  }
+
+  .cta-inner { position:relative; z-index:1; max-width:700px; margin:0 auto; }
+  .cta-inner .sec-title { font-size: clamp(3rem, 7vw, 5.5rem); }
+  .cta-inner p {
+    font-size: 0.95rem; color: var(--text-dim); line-height:1.8;
+    max-width:420px; margin: 0 auto 3rem;
+  }
+  .cta-btns { display:flex; gap:1rem; justify-content:center; flex-wrap:wrap; }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--deep);
+    border-top: 1px solid var(--border);
+    padding: 2.5rem 5vw;
+    display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:1rem;
+  }
+  .footer-brand {
+    font-family: 'Cormorant Garamond', serif;
+    font-size:1.2rem; letter-spacing:0.15em;
+    color: var(--text-bright); text-transform:uppercase;
+  }
+  .footer-brand em { color:var(--neon-violet); font-style:normal; }
+  .footer-copy { font-size:0.72rem; color:var(--text-dim); letter-spacing:0.06em; }
+
+  /* ── LIGHTBOX ── */
+  .lightbox {
+    position:fixed; inset:0; z-index:9999;
+    background: rgba(6,6,16,0.96);
+    display:flex; align-items:center; justify-content:center;
+    opacity:0; pointer-events:none;
+    transition:opacity 0.35s;
+    backdrop-filter: blur(16px);
+    padding:2rem;
+  }
+  .lightbox.open { opacity:1; pointer-events:all; }
+  .lightbox img { max-width:90vw; max-height:85vh; object-fit:contain; border:1px solid var(--border); border-radius:4px; }
+  .lb-close {
+    position:absolute; top:1.5rem; right:2rem;
+    font-size:1.4rem; color:var(--text-dim); cursor:none;
+    background:none; border:none;
+    font-family:'Outfit',sans-serif; letter-spacing:0.1em;
+    transition:color 0.2s;
+  }
+  .lb-close:hover { color:var(--neon-pink); }
+
+  /* ── KEYFRAMES ── */
+  @keyframes fadeUp {
+    from { opacity:0; transform:translateY(28px); }
+    to   { opacity:1; transform:translateY(0); }
+  }
+
+  /* ── RESPONSIVE ── */
+  @media(max-width:960px){
+    .nav-links { display:none; }
+    .nav-links.open {
+      display:flex; flex-direction:column;
+      position:absolute; top:100%; left:0; right:0;
+      background:rgba(6,6,16,0.97);
+      backdrop-filter:blur(20px);
+      padding:1.5rem 5vw;
+      border-top:1px solid var(--border);
+      gap:1.2rem;
+    }
+    .burger { display:flex; }
+    .nav-cta { display:none; }
+    .about-grid, .info-grid { grid-template-columns:1fr; gap:3rem; }
+    .about-img-accent { width:45%; }
+    .rating-display { flex-direction:column; gap:1rem; align-items:flex-start; }
+  }
+  @media(max-width:640px){
+    section { padding:70px 5vw; }
+    .gallery-cell:nth-child(1) { grid-column: span 12; grid-row: span 1; height:260px; }
+    .gallery-cell:nth-child(2),
+    .gallery-cell:nth-child(3) { grid-column: span 6; }
+    .gallery-cell:nth-child(4),
+    .gallery-cell:nth-child(5) { grid-column: span 6; }
+    .hero-title { letter-spacing:0.02em; }
+    body { cursor:auto; }
+    .cursor, .cursor-ring { display:none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- CURSOR -->
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<!-- NAV -->
+<nav id="navbar">
+  <a href="#hero" class="nav-logo"><em>Osten</em> House</a>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#about">Über uns</a></li>
+    <li><a href="#drinks">Drinks</a></li>
+    <li><a href="#reviews">Reviews</a></li>
+    <li><a href="#gallery">Galerie</a></li>
+    <li><a href="#info">Kontakt</a></li>
+  </ul>
+  <a href="#info" class="nav-cta">Besuchen</a>
+  <div class="burger" id="burger" onclick="toggleMenu()">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="fog-layer fog-1"></div>
+  <div class="fog-layer fog-2"></div>
+  <div class="fog-layer fog-3"></div>
+  <div class="hero-content">
+    <div class="hero-eyebrow">Nürtingen · Bahnhofstraße 7</div>
+    <h1 class="hero-title">
+      <span class="glow-word">Osten</span>
+      House
+    </h1>
+    <p class="hero-sub">
+      Lounge<span>•</span>Drinks<span>•</span>Vibes
+    </p>
+    <div class="hero-btns">
+      <a href="#drinks" class="btn-neon">Jetzt besuchen →</a>
+      <a href="#about" class="btn-ghost">Mehr erfahren</a>
+    </div>
+  </div>
+  <div class="hero-scroll-hint">
+    <span class="scroll-label">Scroll</span>
+    <div class="scroll-mouse"></div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="about-grid">
+    <div class="about-img-wrap reveal">
+      <img class="about-img-main" src="https://images.unsplash.com/photo-1585518419759-7fe2e0fbf8a6?w=800&auto=format&fit=crop&q=80" alt="Bar Interior">
+      <img class="about-img-accent" src="https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?w=400&auto=format&fit=crop&q=80" alt="Cocktail Detail">
+      <div class="about-glow"></div>
+    </div>
+    <div class="reveal" style="transition-delay:0.15s">
+      <div class="sec-tag">Wer wir sind</div>
+      <h2 class="sec-title">Ein Ort zum<br><em>Verweilen</em></h2>
+      <div class="sec-rule"></div>
+      <div class="about-body">
+        <p>Das <strong>Osten House</strong> ist mehr als eine Bar – es ist eine Welt für sich. Stilvolle Einrichtung, sanftes Licht und eine Atmosphäre, die sofort Entspannung einlädt.</p>
+        <p>Ob ein entspannter Abend unter Freunden, ein romantisches Date oder einfach der perfekte Ort um abzuschalten – bei uns findest du deinen Platz.</p>
+      </div>
+      <div class="feature-list">
+        <div class="feature-item">
+          <div class="feature-icon">🎵</div>
+          <div class="feature-text">Kuratierte Musik für jeden Abend</div>
+        </div>
+        <div class="feature-item">
+          <div class="feature-icon">🍹</div>
+          <div class="feature-text">Hochwertige Drinks & Cocktails</div>
+        </div>
+        <div class="feature-item">
+          <div class="feature-icon">✨</div>
+          <div class="feature-text">Stilvolles Ambiente, faire Preise</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DRINKS -->
+<section id="drinks">
+  <div class="drinks-header reveal">
+    <div>
+      <div class="sec-tag">Unsere Highlights</div>
+      <h2 class="sec-title">Die Drinks</h2>
+      <div class="sec-rule"></div>
+    </div>
+    <p class="drinks-note">Täglich frisch zubereitet.</p>
+  </div>
+  <div class="drinks-grid">
+
+    <!-- Bloody Mary -->
+    <div class="drink-card reveal">
+      <div class="drink-img-wrap">
+        <img src="https://images.unsplash.com/photo-1551538827-9c037cb4f32a?w=700&auto=format&fit=crop&q=80" alt="Bloody Mary">
+        <div class="drink-shimmer"></div>
+        <span class="drink-type-tag">Classic</span>
+      </div>
+      <div class="drink-body">
+        <div class="drink-name">Bloody Mary</div>
+        <p class="drink-desc">Der Klassiker. Würziger Tomatensaft mit Vodka, Tabasco, Worchestershire und einem Hauch Zitrone – kräftig und charakterstark.</p>
+        <div class="drink-footer">
+          <div class="drink-price">ab 7 €</div>
+          <div class="drink-dot-row">
+            <div class="drink-dot"></div>
+            <div class="drink-dot"></div>
+            <div class="drink-dot"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mojito -->
+    <div class="drink-card reveal" style="transition-delay:0.1s">
+      <div class="drink-img-wrap">
+        <img src="https://images.unsplash.com/photo-1586788224331-947f68671cf1?w=700&auto=format&fit=crop&q=80" alt="Mojito">
+        <div class="drink-shimmer"></div>
+        <span class="drink-type-tag">Frisch</span>
+      </div>
+      <div class="drink-body">
+        <div class="drink-name">Mojito</div>
+        <p class="drink-desc">Frische Minze, Limettensaft, weißer Rum, Rohrzucker und Sodawasser – erfrischend, leicht und unverzichtbar.</p>
+        <div class="drink-footer">
+          <div class="drink-price">ab 6 €</div>
+          <div class="drink-dot-row">
+            <div class="drink-dot"></div>
+            <div class="drink-dot"></div>
+            <div class="drink-dot"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Cappuccino Special -->
+    <div class="drink-card reveal" style="transition-delay:0.2s">
+      <div class="drink-img-wrap">
+        <img src="https://images.unsplash.com/photo-1534040385115-33dcb3acba5b?w=700&auto=format&fit=crop&q=80" alt="Cappuccino Special">
+        <div class="drink-shimmer"></div>
+        <span class="drink-type-tag">☕ Special</span>
+      </div>
+      <div class="drink-body">
+        <div class="drink-name">Cappuccino</div>
+        <p class="drink-desc">Unser hausgemachter Cappuccino – samtig, vollmundig, mit feinem Milchschaum. Der perfekte Einstieg in den Abend.</p>
+        <div class="drink-footer">
+          <div class="drink-price">ab 3,50 €</div>
+          <div class="drink-dot-row">
+            <div class="drink-dot"></div>
+            <div class="drink-dot"></div>
+            <div class="drink-dot"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section id="reviews">
+  <div class="reviews-header reveal">
+    <div class="sec-tag">Was Gäste sagen</div>
+    <h2 class="sec-title">Stimmen aus<br><em>Nürtingen</em></h2>
+    <div class="sec-rule"></div>
+  </div>
+
+  <div class="rating-display reveal">
+    <div class="rating-number">5.0</div>
+    <div class="rating-info">
+      <div class="stars-row">
+        <span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span>
+      </div>
+      <div class="rating-count">11 Google-Bewertungen · Perfekte Bewertung</div>
+    </div>
+    <div class="rating-bar-block">
+      <div class="bar-row"><span class="bar-label">5</span><div class="bar-track"><div class="bar-fill" style="width:100%"></div></div><span class="bar-val">11</span></div>
+      <div class="bar-row"><span class="bar-label">4</span><div class="bar-track"><div class="bar-fill" style="width:0%"></div></div><span class="bar-val">0</span></div>
+      <div class="bar-row"><span class="bar-label">3</span><div class="bar-track"><div class="bar-fill" style="width:0%"></div></div><span class="bar-val">0</span></div>
+      <div class="bar-row"><span class="bar-label">2</span><div class="bar-track"><div class="bar-fill" style="width:0%"></div></div><span class="bar-val">0</span></div>
+      <div class="bar-row"><span class="bar-label">1</span><div class="bar-track"><div class="bar-fill" style="width:0%"></div></div><span class="bar-val">0</span></div>
+    </div>
+  </div>
+
+  <div class="reviews-grid">
+    <div class="review-card reveal">
+      <span class="review-quote-mark">"</span>
+      <p class="review-text">Sehr schönes Ambiente, nette Bedienung, faire Preise und sehr gute Musik! Genau das, was man sich für einen entspannten Abend wünscht.</p>
+      <div class="reviewer">
+        <div class="reviewer-avatar">A</div>
+        <div>
+          <div class="reviewer-name">Anna M.</div>
+          <div class="reviewer-platform">Google · vor 2 Wochen</div>
+        </div>
+      </div>
+    </div>
+    <div class="review-card reveal" style="transition-delay:0.1s">
+      <span class="review-quote-mark">"</span>
+      <p class="review-text">Seeeehrrrr geile Location, geile Getränke und gute Musik. Wer in Nürtingen feiern will, ist hier genau richtig!</p>
+      <div class="reviewer">
+        <div class="reviewer-avatar">K</div>
+        <div>
+          <div class="reviewer-name">Kevin S.</div>
+          <div class="reviewer-platform">Google · vor 1 Monat</div>
+        </div>
+      </div>
+    </div>
+    <div class="review-card reveal" style="transition-delay:0.2s">
+      <span class="review-quote-mark">"</span>
+      <p class="review-text">Wunderschönes Ambiente – perfekt für einen Mädelsabend. Die Drinks waren top und das Personal sehr aufmerksam. Gerne wieder!</p>
+      <div class="reviewer">
+        <div class="reviewer-avatar">L</div>
+        <div>
+          <div class="reviewer-name">Laura P.</div>
+          <div class="reviewer-platform">Google · vor 3 Wochen</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section id="gallery">
+  <div class="gallery-header reveal">
+    <div class="sec-tag">Impressionen</div>
+    <h2 class="sec-title">Die <em>Atmosphäre</em></h2>
+    <div class="sec-rule"></div>
+  </div>
+  <div class="gallery-grid reveal">
+    <div class="gallery-cell" onclick="openLightbox(this)">
+      <img src="https://images.unsplash.com/photo-1572116469696-31de0f17cc34?w=1200&auto=format&fit=crop&q=80" alt="Bar Nacht">
+      <div class="gallery-cell-overlay"></div>
+      <div class="gallery-neon-border"></div>
+    </div>
+    <div class="gallery-cell" onclick="openLightbox(this)">
+      <img src="https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?w=600&auto=format&fit=crop&q=80" alt="Cocktail">
+      <div class="gallery-cell-overlay"></div>
+      <div class="gallery-neon-border"></div>
+    </div>
+    <div class="gallery-cell" onclick="openLightbox(this)">
+      <img src="https://images.unsplash.com/photo-1470338745628-171cf53de3a8?w=600&auto=format&fit=crop&q=80" alt="Neon">
+      <div class="gallery-cell-overlay"></div>
+      <div class="gallery-neon-border"></div>
+    </div>
+    <div class="gallery-cell" onclick="openLightbox(this)">
+      <img src="https://images.unsplash.com/photo-1541614101331-1a5a3a194e92?w=700&auto=format&fit=crop&q=80" alt="Lounge">
+      <div class="gallery-cell-overlay"></div>
+      <div class="gallery-neon-border"></div>
+    </div>
+    <div class="gallery-cell" onclick="openLightbox(this)">
+      <img src="https://images.unsplash.com/photo-1560840067-ddcaeb7831d2?w=700&auto=format&fit=crop&q=80" alt="Abendstimmung">
+      <div class="gallery-cell-overlay"></div>
+      <div class="gallery-neon-border"></div>
+    </div>
+  </div>
+</section>
+
+<!-- INFO -->
+<section id="info">
+  <div class="info-grid">
+    <div class="reveal">
+      <div class="sec-tag">Finde uns</div>
+      <h2 class="sec-title">Infos &<br><em>Kontakt</em></h2>
+      <div class="sec-rule"></div>
+      <div class="info-items">
+        <div class="info-row">
+          <div class="info-icon-box">📍</div>
+          <div>
+            <div class="info-lbl">Adresse</div>
+            <div class="info-val">Bahnhofstraße 7<br>72622 Nürtingen</div>
+          </div>
+        </div>
+        <div class="info-row">
+          <div class="info-icon-box">📞</div>
+          <div>
+            <div class="info-lbl">Telefon</div>
+            <div class="info-val"><a href="tel:+4915163018527">01516 3018527</a></div>
+          </div>
+        </div>
+        <div class="info-row">
+          <div class="info-icon-box">🕐</div>
+          <div>
+            <div class="info-lbl">Öffnungszeiten</div>
+            <div class="info-val">
+              Täglich geöffnet bis 03:00 Uhr
+              <div class="open-badge">Heute geöffnet</div>
+            </div>
+          </div>
+        </div>
+        <div class="info-row">
+          <div class="info-icon-box">✅</div>
+          <div>
+            <div class="info-lbl">Optionen</div>
+            <div class="chip-row">
+              <div class="chip yes">✓ Vor Ort</div>
+              <div class="chip no">✕ Kein Lieferdienst</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="reveal" style="transition-delay:0.15s">
+      <div class="map-container">
+        <iframe
+          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2636!2d9.3366!3d48.6273!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x4799c38b5!2sBahnhofstra%C3%9Fe+7%2C+72622+N%C3%BCrtingen!5e0!3m2!1sde!2sde!4v1"
+          allowfullscreen="" loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+          title="Osten House Location">
+        </iframe>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section id="cta">
+  <div class="cta-inner reveal">
+    <div class="sec-tag" style="justify-content:center; margin-bottom:1.5rem;">Die Nacht ruft</div>
+    <h2 class="sec-title">Komm vorbei &<br><em>erlebe die Vibes</em></h2>
+    <div class="sec-rule" style="margin:2rem auto;"></div>
+    <p>Wir erwarten dich. Jede Nacht. Bis 03:00 Uhr.</p>
+    <div class="cta-btns">
+      <a href="tel:+4915163018527" class="btn-neon">📞 Anrufen</a>
+      <a href="https://www.google.com/maps/dir/?api=1&destination=Bahnhofstra%C3%9Fe+7+72622+N%C3%BCrtingen" target="_blank" class="btn-ghost">🗺 Route planen</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-brand"><em>Osten</em> House · Nürtingen</div>
+  <div class="footer-copy">© 2025 Osten House Lounge Bar · Bahnhofstraße 7 · 72622 Nürtingen</div>
+</footer>
+
+<!-- LIGHTBOX -->
+<div class="lightbox" id="lightbox" onclick="closeLightbox()">
+  <button class="lb-close" onclick="closeLightbox()">✕ close</button>
+  <img id="lb-img" src="" alt="">
+</div>
+
+<script>
+  // Custom cursor
+  const cur = document.getElementById('cursor');
+  const ring = document.getElementById('cursorRing');
+  let mx=0,my=0,rx=0,ry=0;
+  document.addEventListener('mousemove', e => {
+    mx = e.clientX; my = e.clientY;
+    cur.style.left = mx - 4 + 'px';
+    cur.style.top  = my - 4 + 'px';
+  });
+  (function animRing(){
+    rx += (mx - rx - 16) * 0.12;
+    ry += (my - ry - 16) * 0.12;
+    ring.style.left = rx + 'px';
+    ring.style.top  = ry + 'px';
+    requestAnimationFrame(animRing);
+  })();
+  document.querySelectorAll('a,button,.drink-card,.gallery-cell').forEach(el=>{
+    el.addEventListener('mouseenter',()=>ring.classList.add('expand'));
+    el.addEventListener('mouseleave',()=>ring.classList.remove('expand'));
+  });
+
+  // Navbar scroll
+  const nav = document.getElementById('navbar');
+  window.addEventListener('scroll', () => nav.classList.toggle('scrolled', scrollY > 50));
+
+  // Mobile menu
+  function toggleMenu(){
+    document.getElementById('navLinks').classList.toggle('open');
+  }
+  document.querySelectorAll('.nav-links a').forEach(a=>{
+    a.addEventListener('click',()=>document.getElementById('navLinks').classList.remove('open'));
+  });
+
+  // Scroll reveal
+  const obs = new IntersectionObserver(entries=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting){ e.target.classList.add('visible'); obs.unobserve(e.target); }
+    });
+  },{ threshold:0.1, rootMargin:'0px 0px -40px 0px' });
+  document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+
+  // Lightbox
+  function openLightbox(cell){
+    document.getElementById('lb-img').src = cell.querySelector('img').src;
+    document.getElementById('lightbox').classList.add('open');
+    document.body.style.overflow='hidden';
+  }
+  function closeLightbox(){
+    document.getElementById('lightbox').classList.remove('open');
+    document.body.style.overflow='';
+  }
+  document.addEventListener('keydown',e=>{ if(e.key==='Escape') closeLightbox(); });
+</script>
+</body>
+</html>
